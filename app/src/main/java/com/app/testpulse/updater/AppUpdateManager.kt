@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}.updater
+package com.app.testpulse.updater
 
 import android.app.Activity
 import android.content.Context
@@ -7,10 +7,10 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
-import {{PACKAGE_NAME}}.BuildConfig
-import {{PACKAGE_NAME}}.utils.GitHubReleaseChecker
-import {{PACKAGE_NAME}}.utils.GitHubReleaseFetchResult
-import {{PACKAGE_NAME}}.utils.GitHubReleaseResult
+import com.app.testpulse.BuildConfig
+import com.app.testpulse.utils.GitHubReleaseChecker
+import com.app.testpulse.utils.GitHubReleaseFetchResult
+import com.app.testpulse.utils.GitHubReleaseResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +40,7 @@ data class AppUpdateManagerState(
     val storefrontUrl: String = defaultReleasesUrl(BuildConfig.GITHUB_REPO),
     val forceUpdateEnabled: Boolean = true,
     val minRequiredVersion: String = "",
-    val forceUpdateMessage: String = "A newer {{APP_NAME}} build is required to continue.",
+    val forceUpdateMessage: String = "A newer Testpulse build is required to continue.",
     val updatesFeatureEnabled: Boolean = true,
     val isSimulatedUpdate: Boolean = false,
     val statusMessage: String? = null,
@@ -97,7 +97,7 @@ private fun defaultReleasesUrl(repoSlug: String = BuildConfig.GITHUB_REPO): Stri
 }
 
 /**
- * Checks GitHub Releases for newer {{APP_NAME}} versions and opens the release page
+ * Checks GitHub Releases for newer Testpulse versions and opens the release page
  * in the device's external web browser via Intent.ACTION_VIEW.
  */
 object AppUpdateManager {
@@ -133,7 +133,7 @@ object AppUpdateManager {
                 GitHubReleaseResult(
                     tagName = "v$cleanMin",
                     version = cleanMin,
-                    releaseName = "{{APP_NAME}} v$cleanMin",
+                    releaseName = "Testpulse v$cleanMin",
                     releaseDate = "Required Update",
                     downloadUrl = fallbackUrl,
                     releasePageUrl = fallbackUrl,
@@ -228,7 +228,7 @@ object AppUpdateManager {
                                     release = release,
                                     storefrontUrl = resolvedUrl,
                                     isSimulatedUpdate = false,
-                                    statusMessage = if (force) "You are on the latest {{APP_NAME}} release (v$installedVer)." else null,
+                                    statusMessage = if (force) "You are on the latest Testpulse release (v$installedVer)." else null,
                                     errorMessage = null,
                                     showManualFeedback = force
                                 )
@@ -242,7 +242,7 @@ object AppUpdateManager {
                                     isSimulatedUpdate = false,
                                     bannerDismissed = false,
                                     dialogDismissedForTag = if (force || it.forceUpdateEnabled) null else it.dialogDismissedForTag,
-                                    statusMessage = "{{APP_NAME}} v${release.version} is available.",
+                                    statusMessage = "Testpulse v${release.version} is available.",
                                     errorMessage = null,
                                     showManualFeedback = force
                                 )
@@ -290,7 +290,7 @@ object AppUpdateManager {
                 release = GitHubReleaseResult(
                     tagName = "v$cleanVer",
                     version = cleanVer,
-                    releaseName = "{{APP_NAME}} v$cleanVer (Preview)",
+                    releaseName = "Testpulse v$cleanVer (Preview)",
                     releaseDate = "Simulated",
                     downloadUrl = fallbackUrl,
                     releasePageUrl = fallbackUrl,

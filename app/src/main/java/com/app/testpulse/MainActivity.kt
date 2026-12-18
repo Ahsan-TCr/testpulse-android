@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}
+package com.app.testpulse
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -15,13 +15,13 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import {{PACKAGE_NAME}}.ui.theme.AppTheme
-import {{PACKAGE_NAME}}.updater.AppUpdateManager
-import {{PACKAGE_NAME}}.updater.AutoUpdateDialog
+import com.app.testpulse.ui.theme.AppTheme
+import com.app.testpulse.updater.AppUpdateManager
+import com.app.testpulse.updater.AutoUpdateDialog
 
 class MainActivity : ComponentActivity() {
 
-    private val enableUpdater: Boolean = "{{ENABLE_UPDATER}}".trim().equals("true", ignoreCase = true)
+    private val enableUpdater: Boolean = "true".trim().equals("true", ignoreCase = true)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                             contentAlignment = Alignment.Center
                         ) {
                             Text(
-                                text = "{{APP_NAME}}",
+                                text = "Testpulse",
                                 style = MaterialTheme.typography.headlineMedium,
                                 color = MaterialTheme.colorScheme.onBackground
                             )

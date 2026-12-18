@@ -1,4 +1,4 @@
-package {{PACKAGE_NAME}}.ui.theme
+package com.app.testpulse.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -7,8 +7,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val PrimaryColor = parseHexColor("{{PRIMARY_COLOR_HEX}}", Color(0xFF6750A4))
-private val AccentColor = parseHexColor("{{ACCENT_COLOR_HEX}}", Color(0xFF625B71))
+private val PrimaryColor = parseHexColor("0xFF0EA5E9", Color(0xFF6750A4))
+private val AccentColor = parseHexColor("0xFF0EA5E9", Color(0xFF625B71))
 
 private val LightColorScheme = lightColorScheme(
     primary = PrimaryColor,

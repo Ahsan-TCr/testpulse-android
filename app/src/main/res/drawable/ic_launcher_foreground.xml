@@ -11,6 +11,6 @@
         android:fillColor="#FFFFFFFF"
         android:pathData="M54,32L73,43L73,65L54,76L35,65L35,43Z" />
     <path
-        android:fillColor="{{ICON_BG_HEX}}"
+        android:fillColor="#EEF2FF"
         android:pathData="M54,43L64,54L54,65L44,54Z" />
 </vector>
